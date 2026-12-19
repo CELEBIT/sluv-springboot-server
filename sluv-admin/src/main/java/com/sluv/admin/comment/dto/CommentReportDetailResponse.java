@@ -35,6 +35,7 @@ public class CommentReportDetailResponse {
 
     public static CommentReportDetailResponse of(CommentReport commentReport, Comment comment) {
         return CommentReportDetailResponse.builder()
+                .reportId(commentReport.getId())
                 .reporterId(commentReport.getReporter().getId())
                 .reporterNickname(commentReport.getReporter().getNickname())
                 .reportedId(comment.getUser().getId())

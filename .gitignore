@@ -71,3 +71,8 @@ ansible/updater
 ### END IAC
 
 **/.DS_Store
+
+# Local documentation and execution plans
+/docs/
+/exec-plan/
+AGENTS.md

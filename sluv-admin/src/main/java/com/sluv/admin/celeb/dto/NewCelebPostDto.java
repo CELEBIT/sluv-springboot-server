@@ -19,7 +19,7 @@ public class NewCelebPostDto {
     private String createdAt;
 
     public static NewCelebPostDto from(NewCeleb newCeleb) {
-        String dateTimeFormat = newCeleb.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:MM"));
+        String dateTimeFormat = newCeleb.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
         return NewCelebPostDto.builder()
                 .newCelebId(newCeleb.getId())
                 .name(newCeleb.getCelebName())

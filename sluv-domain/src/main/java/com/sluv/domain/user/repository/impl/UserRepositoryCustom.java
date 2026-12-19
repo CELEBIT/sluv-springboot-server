@@ -29,5 +29,7 @@ public interface UserRepositoryCustom {
 
     Page<UserReportStackDto> getAllUserInfo(Pageable pageable);
 
+    Page<UserReportStackDto> getAllUserInfo(Pageable pageable, com.sluv.domain.user.enums.UserStatus userStatus);
+
     List<UserWithFollowerCountDto> getTop3HotUser();
 }

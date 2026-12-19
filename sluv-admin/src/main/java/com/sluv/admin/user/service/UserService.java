@@ -31,7 +31,12 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public PaginationResponse<UserAdminInfoDto> getAllUserInfo(Pageable pageable) {
-        Page<UserReportStackDto> stackDtoPage = userDomainService.getAllUserInfo(pageable);
+        return getAllUserInfo(pageable, null);
+    }
+
+    @Transactional(readOnly = true)
+    public PaginationResponse<UserAdminInfoDto> getAllUserInfo(Pageable pageable, UserStatus userStatus) {
+        Page<UserReportStackDto> stackDtoPage = userDomainService.getAllUserInfo(pageable, userStatus);
         List<UserAdminInfoDto> content = stackDtoPage.getContent().stream()
                 .map(UserAdminInfoDto::from)
                 .toList();

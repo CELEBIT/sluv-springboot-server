@@ -188,27 +188,32 @@ public class UserRepositoryImpl implements UserRepositoryCustom {
 
     @Override
     public Page<UserReportStackDto> getAllUserInfo(Pageable pageable) {
+        return getAllUserInfo(pageable, null);
+    }
 
+    @Override
+    public Page<UserReportStackDto> getAllUserInfo(Pageable pageable, com.sluv.domain.user.enums.UserStatus userStatus) {
+        var statusFilter = userStatus == null ? null : user.userStatus.eq(userStatus);
         List<UserReportStackDto> content = jpaQueryFactory
                 .select(Projections.constructor(UserReportStackDto.class,
-                        user.nickname,
-                        user.profileImgUrl,
-                        user.userStatus,
+                        user.id, user.nickname, user.profileImgUrl, user.userStatus,
                         JPAExpressions.select(userReport.reported.id.count())
                                 .from(userReport)
                                 .where(userReport.reported.id.eq(user.id)
                                         .and(userReport.reportStatus.stringValue().eq(ReportStatus.WAITING.name()))),
-                        JPAExpressions.select(userReportStack.reported.id.count())
-                                .from(userReportStack)
-                                .where(userReportStack.reported.id.eq(user.id))
-                ))
+                        userReportStack.id.count()))
                 .from(user)
-                .orderBy(user.createdAt.desc())
+                .leftJoin(userReportStack).on(userReportStack.reported.id.eq(user.id))
+                .where(statusFilter)
+                .groupBy(user.id, user.nickname, user.profileImgUrl, user.userStatus, user.createdAt)
+                .orderBy(userReportStack.id.count().desc(), user.createdAt.desc(), user.id.desc())
                 .offset(pageable.getOffset())
                 .limit(pageable.getPageSize())
                 .fetch();
-
-        return PageableExecutionUtils.getPage(content, pageable, () -> jpaQueryFactory.from(user).fetch().size());
+        return PageableExecutionUtils.getPage(content, pageable, () -> {
+            Long count = jpaQueryFactory.select(user.id.count()).from(user).where(statusFilter).fetchOne();
+            return count == null ? 0L : count;
+        });
     }
 
     @Override

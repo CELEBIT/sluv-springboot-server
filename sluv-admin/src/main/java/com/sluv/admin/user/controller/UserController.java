@@ -39,8 +39,8 @@ public class UserController {
             @ApiResponse(responseCode = "5001", description = "DB 에러", content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     })
     @GetMapping
-    public ResponseEntity<SuccessDataResponse<PaginationResponse<UserAdminInfoDto>>> getAllUserInfo(Pageable pageable) {
-        PaginationResponse<UserAdminInfoDto> response = userService.getAllUserInfo(pageable);
+    public ResponseEntity<SuccessDataResponse<PaginationResponse<UserAdminInfoDto>>> getAllUserInfo(Pageable pageable, @RequestParam(required = false) UserStatus userStatus) {
+        PaginationResponse<UserAdminInfoDto> response = userService.getAllUserInfo(pageable, userStatus);
         return ResponseEntity.ok().body(SuccessDataResponse.create(response));
     }
 

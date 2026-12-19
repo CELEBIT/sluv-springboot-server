@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class UserAdminInfoDto {
 
+    private Long userId;
     private String nickname;
     private String profileImgUrl;
     private UserStatus userStatus;
@@ -24,6 +25,7 @@ public class UserAdminInfoDto {
 
     public static UserAdminInfoDto from(UserReportStackDto dto) {
         return UserAdminInfoDto.builder()
+                .userId(dto.getUserId())
                 .nickname(dto.getNickname())
                 .profileImgUrl(dto.getProfileImgUrl())
                 .userStatus(dto.getUserStatus())

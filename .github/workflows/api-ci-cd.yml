@@ -9,6 +9,11 @@ on:
       - 'sluv-common/**'
       - 'sluv-infra/**'
       - 'env/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradlew.bat'
       - '.env'
 
 jobs:

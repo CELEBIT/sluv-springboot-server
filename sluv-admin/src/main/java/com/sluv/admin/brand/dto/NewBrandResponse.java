@@ -19,7 +19,7 @@ public class NewBrandResponse {
     private String createdAt;
 
     public static NewBrandResponse from(NewBrand newBrand) {
-        String dateTimeFormat = newBrand.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:MM"));
+        String dateTimeFormat = newBrand.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
         return NewBrandResponse.builder()
                 .newBrandId(newBrand.getId())
                 .name(newBrand.getBrandName())

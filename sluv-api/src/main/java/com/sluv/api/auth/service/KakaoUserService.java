@@ -1,6 +1,6 @@
 package com.sluv.api.auth.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
 import com.sluv.api.auth.dto.request.AuthRequest;
 import com.sluv.domain.auth.dto.SocialUserInfoDto;
 import com.sluv.domain.user.entity.User;
@@ -20,7 +20,7 @@ public class KakaoUserService {
     private final KakaoPlatformClient kakaoPlatformClient;
 
     @Transactional
-    public User kakaoLogin(AuthRequest request) throws JsonProcessingException {
+    public User kakaoLogin(AuthRequest request) throws JacksonException {
         String accessToken = request.getAccessToken();
         // 1. accessToken으로 user 정보 요청
         SocialUserInfoDto userInfo = kakaoPlatformClient.getKakaoUserInfo(accessToken);

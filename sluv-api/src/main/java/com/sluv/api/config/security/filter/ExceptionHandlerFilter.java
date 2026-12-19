@@ -1,6 +1,6 @@
 package com.sluv.api.config.security.filter;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.sluv.api.common.response.ErrorResponse;
 import com.sluv.common.jwt.exception.TokenException;
 import jakarta.servlet.FilterChain;

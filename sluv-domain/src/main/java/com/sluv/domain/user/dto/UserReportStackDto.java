@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class UserReportStackDto {
 
+    private Long userId;
     private String nickname;
     private String profileImgUrl;
     private UserStatus userStatus;

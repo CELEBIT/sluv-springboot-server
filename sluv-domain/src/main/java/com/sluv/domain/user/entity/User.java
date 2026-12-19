@@ -119,4 +119,5 @@ public class User extends BaseEntity {
         this.alarmStatus = alarmStatus;
     }
 
+    public void adminEdit(String nickname, String profileImgUrl, UserStatus status) {this.nickname=nickname;this.profileImgUrl=profileImgUrl;this.userStatus=status;}
 }

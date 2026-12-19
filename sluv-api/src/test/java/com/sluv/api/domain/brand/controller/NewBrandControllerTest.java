@@ -1,6 +1,6 @@
 package com.sluv.api.domain.brand.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.sluv.api.brand.controller.NewBrandController;
 import com.sluv.api.brand.dto.request.NewBrandPostRequest;
 import com.sluv.api.brand.dto.request.RecentSelectBrandRequest;
@@ -9,8 +9,8 @@ import com.sluv.api.brand.service.NewBrandService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ActiveProfiles;
@@ -32,7 +32,7 @@ public class NewBrandControllerTest{
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private NewBrandService newBrandService;
 
     @Autowired

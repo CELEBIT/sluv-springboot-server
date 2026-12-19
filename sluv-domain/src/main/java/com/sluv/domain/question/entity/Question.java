@@ -86,4 +86,5 @@ public class Question {
         this.searchNum++;
     }
 
+    public void adminEdit(String title, String content, QuestionStatus status) {this.title=title;this.content=content;this.questionStatus=status;}
 }

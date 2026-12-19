@@ -71,27 +71,23 @@ public class SpringSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .csrf().disable()
-                .cors()
-                .and()
+                .csrf(csrf -> csrf.disable())
+                .cors(Customizer.withDefaults())
                 // stateless
-                .sessionManagement()
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
                 // 접근 설정
-                .and()
-                .formLogin().disable()
-                .httpBasic().disable()
+                .formLogin(form -> form.disable())
+                .httpBasic(basic -> basic.disable())
                 .authorizeHttpRequests((request) -> request // 허용 범위 설정
-                        .requestMatchers(HttpMethod.OPTIONS, "/**/*").permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/app/*/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/app/item/category").permitAll()
                         .requestMatchers(HttpMethod.GET, "/app/item/hashtag").permitAll()
                         .requestMatchers(AUTH_URL).authenticated() // 체크 범위.
                         .anyRequest().permitAll()
                 )
-                .exceptionHandling().authenticationEntryPoint(customAuthenticationEntryPoint)
-                .and()
+                .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(customAuthenticationEntryPoint))
                 .addFilterBefore(new JwtAuthenticationFilter(jwtProvider),
                         UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(exceptionHandlerFilter, JwtAuthenticationFilter.class);
@@ -104,7 +100,7 @@ public class SpringSecurityConfig {
     public SecurityFilterChain swaggerFilterChain(HttpSecurity http) throws Exception {
         http
                 .securityMatcher(SWAGGER_URL)
-                .csrf().disable()
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults());
 

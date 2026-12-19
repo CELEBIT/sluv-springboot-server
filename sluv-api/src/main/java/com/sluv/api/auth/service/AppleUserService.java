@@ -1,8 +1,8 @@
 package com.sluv.api.auth.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.sluv.api.auth.dto.request.AuthRequest;
 import com.sluv.common.jwt.exception.InvalidateTokenException;
 import com.sluv.domain.auth.dto.SocialUserInfoDto;
@@ -49,10 +49,10 @@ public class AppleUserService {
      *
      * @param identityToken
      * @return SocialUserInfoDto
-     * @throws JsonProcessingException
+     * @throws JacksonException
      */
 
-    private SocialUserInfoDto getAppleUserInfo(String identityToken) throws JsonProcessingException {
+    private SocialUserInfoDto getAppleUserInfo(String identityToken) throws JacksonException {
         String[] pieces = identityToken.split("\\.");
         String payload = new String(Base64.getUrlDecoder().decode(pieces[1]));
 

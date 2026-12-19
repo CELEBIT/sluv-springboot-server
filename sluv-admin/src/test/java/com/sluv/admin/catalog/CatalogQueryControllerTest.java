@@ -12,8 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ContextConfiguration;
@@ -26,12 +26,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ContextConfiguration(classes={CatalogQueryController.class, SpringSecurityConfig.class})
 class CatalogQueryControllerTest {
     @Autowired MockMvc mvc;
-    @MockBean BrandService brands;
-    @MockBean NewBrandService newBrands;
-    @MockBean CelebService celebs;
-    @MockBean NewCelebService newCelebs;
-    @MockBean CelebCategoryService categories;
-    @MockBean UserDetailsService users;
+    @MockitoBean BrandService brands;
+    @MockitoBean NewBrandService newBrands;
+    @MockitoBean CelebService celebs;
+    @MockitoBean NewCelebService newCelebs;
+    @MockitoBean CelebCategoryService categories;
+    @MockitoBean UserDetailsService users;
 
     @Test void anonymousCannotQueryCatalog() throws Exception {
         mvc.perform(get("/backoffice/catalog/brand")).andExpect(status().isUnauthorized());

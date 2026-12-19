@@ -3,8 +3,8 @@ package com.sluv.admin.management;
 import com.sluv.admin.config.security.SpringSecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ContextConfiguration;
@@ -17,8 +17,8 @@ import static org.mockito.Mockito.*;
 @ContextConfiguration(classes={ManagementController.class,SpringSecurityConfig.class})
 class ManagementControllerTest {
     @Autowired MockMvc mvc;
-    @MockBean ManagementService service;
-    @MockBean UserDetailsService users;
+    @MockitoBean ManagementService service;
+    @MockitoBean UserDetailsService users;
     @Test void anonymousCannotReadOrEditRecords() throws Exception {
         mvc.perform(get("/backoffice/manage/item/1")).andExpect(status().isUnauthorized());
         mvc.perform(patch("/backoffice/manage/member/1").contentType("application/json").content("{\"version\":\"v1\",\"fields\":{\"nickname\":\"test\"}}" )).andExpect(status().isUnauthorized());

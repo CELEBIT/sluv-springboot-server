@@ -4,8 +4,8 @@ import com.sluv.admin.config.security.SpringSecurityConfig;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.ContextConfiguration;
@@ -18,8 +18,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ContextConfiguration(classes={ReviewContextController.class,SpringSecurityConfig.class})
 class ReviewContextControllerTest {
     @Autowired MockMvc mvc;
-    @MockBean ReviewContextService service;
-    @MockBean UserDetailsService users;
+    @MockitoBean ReviewContextService service;
+    @MockitoBean UserDetailsService users;
     @Test void anonymousCannotReadDraftsOrReports() throws Exception {
         mvc.perform(get("/backoffice/review-context/catalog/celeb/21")).andExpect(status().isUnauthorized());
         mvc.perform(get("/backoffice/review-context/report/comment/23")).andExpect(status().isUnauthorized());

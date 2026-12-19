@@ -3,8 +3,8 @@ package com.sluv.admin.session;
 import com.sluv.admin.config.security.SpringSecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -19,7 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @ContextConfiguration(classes = {SessionController.class, SpringSecurityConfig.class})
 class SessionControllerTest {
     @Autowired MockMvc mvc;
-    @MockBean UserDetailsService users;
+    @MockitoBean UserDetailsService users;
 
     @Test void anonymousApiReceivesJsonInsteadOfLoginHtml() throws Exception {
         mvc.perform(get("/backoffice/session").accept("application/json"))

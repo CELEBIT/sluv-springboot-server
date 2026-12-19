@@ -3,6 +3,8 @@ spring:
     name: common
   config:
     import: optional:classpath:env/.env[.properties]
+  jackson:
+    use-jackson2-defaults: true
 
 jasypt:
   encryptor:

@@ -1,7 +1,7 @@
 package com.sluv.infra.oauth.apple;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.sluv.common.jwt.JwtProvider;
 import com.sluv.common.jwt.exception.ExpiredTokenException;
 import lombok.RequiredArgsConstructor;

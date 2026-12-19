@@ -38,9 +38,8 @@ public class SpringSecurityConfig {
                             response.getWriter().write("{\"isSuccess\":false,\"message\":\"로그인이 필요합니다.\"}");
                         }, jsonRequest)
                         .defaultAuthenticationEntryPointFor(new LoginUrlAuthenticationEntryPoint("/admin/login"), request -> true))
-                .csrf().disable()
-                .cors()
-                .and()
+                .csrf(csrf -> csrf.disable())
+                .cors(org.springframework.security.config.Customizer.withDefaults())
                 .formLogin(formLogin -> {
                     formLogin.loginPage("/admin/login")
                             .defaultSuccessUrl("/admin/home", true)
@@ -71,7 +70,7 @@ public class SpringSecurityConfig {
                                 } else response.sendRedirect(request.getContextPath() + "/admin/login?logout");
                             });
                 })
-                .httpBasic().disable();
+                .httpBasic(basic -> basic.disable());
 //                .sessionManagement((session) -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
         return http.build();

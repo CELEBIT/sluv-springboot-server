@@ -1,8 +1,8 @@
 package com.sluv.infra.oauth.kakao;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.sluv.common.jwt.exception.InvalidateTokenException;
 import com.sluv.domain.auth.dto.SocialUserInfoDto;
 import com.sluv.domain.user.enums.UserAge;
@@ -23,9 +23,9 @@ public class KakaoPlatformClient {
      *
      * @param accessToken
      * @return 유저 정보
-     * @throws JsonProcessingException, , BaseException(JWT_AUTHENTICATION_FAILED)
+     * @throws JacksonException, , BaseException(JWT_AUTHENTICATION_FAILED)
      */
-    public SocialUserInfoDto getKakaoUserInfo(String accessToken) throws JsonProcessingException {
+    public SocialUserInfoDto getKakaoUserInfo(String accessToken) throws JacksonException {
         HttpHeaders headers = new HttpHeaders();
 
         headers.add("Authorization", "Bearer " + accessToken);
@@ -53,10 +53,10 @@ public class KakaoPlatformClient {
      *
      * @param response
      * @return SocialUserInfoDto
-     * @throws JsonProcessingException
+     * @throws JacksonException
      */
     private static SocialUserInfoDto convertResponseToSocialUserInfoDto(ResponseEntity<String> response)
-            throws JsonProcessingException {
+            throws JacksonException {
         // responseBody에 있는 정보를 꺼냄
         String responseBody = response.getBody();
 

@@ -33,6 +33,7 @@ public class UserReportInfoDto {
 
     public static UserReportInfoDto from(UserReport userReport) {
         return UserReportInfoDto.builder()
+                .reportId(userReport.getId())
                 .reporterId(userReport.getReporter().getId())
                 .reporterNickname(userReport.getReporter().getNickname())
                 .reportedId(userReport.getReported().getId())

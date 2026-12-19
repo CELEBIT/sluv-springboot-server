@@ -70,4 +70,7 @@ public class Celeb extends BaseEntity {
                 .celebStatus(CelebStatus.ACTIVE)
                 .build();
     }
+    public void adminEdit(String kr, String en, CelebCategory category, Celeb parent, CelebStatus status) {
+        this.celebNameKr=kr;this.celebNameEn=en;this.celebCategory=category;this.parent=parent;this.celebStatus=status;
+    }
 }

@@ -66,7 +66,11 @@ public class UserDomainService {
     }
 
     public Page<UserReportStackDto> getAllUserInfo(Pageable pageable) {
-        return userRepository.getAllUserInfo(pageable);
+        return getAllUserInfo(pageable, null);
+    }
+
+    public Page<UserReportStackDto> getAllUserInfo(Pageable pageable, com.sluv.domain.user.enums.UserStatus userStatus) {
+        return userRepository.getAllUserInfo(pageable, userStatus);
     }
 
     public List<User> findAll() {

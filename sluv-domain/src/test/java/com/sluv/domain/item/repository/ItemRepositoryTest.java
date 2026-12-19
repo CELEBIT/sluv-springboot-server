@@ -15,11 +15,10 @@ import com.sluv.domain.user.enums.UserStatus;
 import com.sluv.domain.user.enums.UserAge;
 import com.sluv.domain.auth.enums.SnsType;
 import com.sluv.domain.user.repository.UserRepository;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.ContextConfiguration;
 
@@ -50,16 +49,8 @@ public class ItemRepositoryTest {
     @Autowired
     private ItemScrapRepository itemScrapRepository;
 
-    @AfterEach
-    void clean() {
-        itemRepository.deleteAll();
-        userRepository.deleteAll();
-        itemCategoryRepository.deleteAll();
-        itemLikeRepository.deleteAll();
-        closetRepository.deleteAll();
-        itemScrapRepository.deleteAll();
-    }
-    
+    // @DataJpaTest의 트랜잭션 롤백으로 정리한다. 연관 엔티티보다 부모를 먼저 삭제하지 않는다.
+
     @Test
     @DisplayName("아이템 Count 데이터 조회")
     void getCountDataByItemId() {

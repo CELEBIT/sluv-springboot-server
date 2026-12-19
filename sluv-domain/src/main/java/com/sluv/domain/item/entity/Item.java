@@ -149,4 +149,7 @@ public class Item extends BaseEntity {
     public void changeItemStatus(ItemStatus itemStatus) {
         this.itemStatus = itemStatus;
     }
+    public void adminEdit(String name, int price, String color, String whereDiscovery, String additionalInfo, String infoSource, ItemStatus status) {
+        this.name=name;this.price=price;this.color=color;this.whereDiscovery=whereDiscovery;this.additionalInfo=additionalInfo;this.infoSource=infoSource;this.itemStatus=status;
+    }
 }

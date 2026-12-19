@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'org.jetbrains.kotlin.jvm'
     id 'org.jetbrains.kotlin.plugin.lombok'
+    id 'org.jetbrains.kotlin.plugin.spring'
 }
 
 kotlin {
@@ -20,6 +21,8 @@ bootJar.enabled = true
 jar.enabled = false
 
 dependencies {
+
+    implementation 'org.jetbrains.kotlin:kotlin-reflect'
 
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-security'

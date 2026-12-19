@@ -42,4 +42,5 @@ public class Brand extends BaseEntity {
                 .build();
     }
 
+    public void adminEdit(String kr, String en, String imageUrl) {this.brandKr=kr;this.brandEn=en;this.brandImgUrl=imageUrl;}
 }

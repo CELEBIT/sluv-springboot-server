@@ -84,4 +84,5 @@ public class Comment extends BaseEntity {
     public void changeStatus(CommentStatus commentStatus) {
         this.commentStatus = commentStatus;
     }
+    public void adminEdit(String content, CommentStatus status) {this.content=content;this.commentStatus=status;}
 }

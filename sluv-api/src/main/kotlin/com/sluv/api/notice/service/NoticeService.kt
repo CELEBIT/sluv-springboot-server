@@ -17,7 +17,7 @@ class NoticeService(
         val noticePage = noticeDomainService.getAllNotice(pageable)
 
         val content = noticePage.stream()
-            .map(NoticeSimpleResponse::of)
+            .map(NoticeSimpleResponse::from)
             .toList()
 
         return PaginationResponse.of(noticePage, content)
@@ -27,6 +27,6 @@ class NoticeService(
     fun getNoticeDetail(noticeId: Long?): NoticeDetailResponse {
         val notice = noticeDomainService.findById(noticeId)
 
-        return NoticeDetailResponse.of(notice)
+        return NoticeDetailResponse.from(notice)
     }
 }

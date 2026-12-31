@@ -1,0 +1,28 @@
+package com.sluv.api.brand.controller
+
+import com.sluv.api.brand.dto.request.NewBrandPostRequest
+import com.sluv.api.brand.dto.response.NewBrandPostResponse
+import com.sluv.api.brand.service.NewBrandService
+import com.sluv.api.common.response.SuccessDataResponse
+import io.swagger.v3.oas.annotations.Operation
+import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RestController
+
+@RestController
+@RequestMapping("/app/newBrand")
+class NewBrandController(
+    private val newBrandService: NewBrandService
+) {
+
+    @Operation(summary = "NewBrand 등록", description = "새로운 NewBrand를 등록한다.")
+    @PostMapping("")
+    fun postNewBrand(@RequestBody request: NewBrandPostRequest):
+        ResponseEntity<SuccessDataResponse<NewBrandPostResponse>> {
+        val response = newBrandService.postNewBrand(request)
+        return ResponseEntity.ok().body(SuccessDataResponse.from(response))
+    }
+
+}

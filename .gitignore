@@ -1,5 +1,6 @@
 HELP.md
 .gradle
+.kotlin/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
@@ -71,3 +72,8 @@ ansible/updater
 ### END IAC
 
 **/.DS_Store
+
+# Local documentation and execution plans
+/docs/
+/exec-plan/
+AGENTS.md

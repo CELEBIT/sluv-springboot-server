@@ -1,8 +1,10 @@
 package com.sluv.api.domain.notice.controller
 
+import org.mockito.Mockito.`when`
+
 import com.sluv.api.common.response.PaginationResponse
 import com.sluv.api.notice.controller.NoticeController
-import com.sluv.api.notice.dto.NoticeSimpleResponse
+import com.sluv.api.notice.dto.response.NoticeSimpleResponse
 import com.sluv.api.notice.service.NoticeService
 import com.sluv.domain.notice.exception.NoticeNotFoundException
 import org.assertj.core.api.Assertions.assertThat
@@ -10,7 +12,6 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
-import org.mockito.Mockito.`when`
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
@@ -45,10 +46,13 @@ class NoticeControllerTest {
     @Test
     @DisplayName("공지 목록의 기본 페이징과 빈 응답을 유지한다")
     fun bindsDefaultPageableAndEmptyList() {
+        // given
         val pageable = PageRequest.of(0, 20)
         stubEmptyList(pageable)
 
+        // when
         val result = mockMvc.perform(get("/app/notice"))
+            // then
             .andExpect(status().isOk())
             .andReturn()
 
@@ -59,6 +63,7 @@ class NoticeControllerTest {
     @Test
     @DisplayName("공지 목록의 page·size·다중 정렬을 서비스에 전달한다")
     fun bindsExplicitPageableAndSort() {
+        // given
         val sort = Sort.by(Sort.Order.desc("createdAt"), Sort.Order.asc("id"))
         val pageable = PageRequest.of(2, 3, sort)
         stubEmptyList(pageable)
@@ -67,7 +72,9 @@ class NoticeControllerTest {
             .param("page", "2")
             .param("size", "3")
             .param("sort", "createdAt,desc", "id,asc")
+        // when
         val result = mockMvc.perform(request)
+            // then
             .andExpect(status().isOk())
             .andReturn()
 
@@ -78,10 +85,13 @@ class NoticeControllerTest {
     @Test
     @DisplayName("없는 공지 상세는 기존 HTTP 400·2024 오류를 반환한다")
     fun preservesNoticeNotFoundError() {
+        // given
         val failure = NoticeNotFoundException()
         `when`(noticeService.getNoticeDetail(999L)).thenThrow(failure)
 
+        // when
         val result = mockMvc.perform(get("/app/notice/{noticeId}", 999L))
+            // then
             .andExpect(status().isBadRequest())
             .andReturn()
 
@@ -96,7 +106,11 @@ class NoticeControllerTest {
     @Test
     @DisplayName("숫자가 아닌 공지 ID는 기존 HTTP 500·5000 오류를 유지한다")
     fun preservesInvalidNoticeIdError() {
+        // given: 숫자가 아닌 공지 ID
+
+        // when
         val result = mockMvc.perform(get("/app/notice/{noticeId}", "not-a-number"))
+            // then
             .andExpect(status().isInternalServerError())
             .andReturn()
 

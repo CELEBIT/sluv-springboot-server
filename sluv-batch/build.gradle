@@ -1,5 +1,15 @@
 plugins {
     id 'java'
+    id 'org.jetbrains.kotlin.jvm'
+    id 'org.jetbrains.kotlin.plugin.spring'
+}
+
+kotlin {
+    jvmToolchain(17)
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        javaParameters = true
+    }
 }
 
 group 'com.sluv'
@@ -14,6 +24,9 @@ bootJar.enabled = true
 jar.enabled = false
 
 dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-reflect'
+    testImplementation 'org.mockito.kotlin:mockito-kotlin:6.4.0'
+
     implementation project(':sluv-domain')
     implementation project(':sluv-common')
     implementation project(':sluv-infra')

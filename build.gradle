@@ -40,7 +40,7 @@ subprojects {
         implementation 'org.springframework.boot:spring-boot-starter'
         implementation 'org.springframework.boot:spring-boot-starter-validation'
 
-        if (project.name != 'sluv-api') {
+        if (!(project.name in ['sluv-api', 'sluv-batch', 'sluv-admin'])) {
             compileOnly 'org.projectlombok:lombok'
             annotationProcessor 'org.projectlombok:lombok'
         }
